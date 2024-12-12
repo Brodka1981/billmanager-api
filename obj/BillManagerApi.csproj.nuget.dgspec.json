@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\BillManager\\BillManagerApi\\BillManagerApi.csproj": {}
+    "C:\\Users\\amari\\Desktop\\BillManagerAPI\\billmanager-api\\BillManagerApi.csproj": {}
   },
   "projects": {
-    "C:\\BillManager\\BillManagerApi\\BillManagerApi.csproj": {
+    "C:\\Users\\amari\\Desktop\\BillManagerAPI\\billmanager-api\\BillManagerApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\BillManager\\BillManagerApi\\BillManagerApi.csproj",
+        "projectUniqueName": "C:\\Users\\amari\\Desktop\\BillManagerAPI\\billmanager-api\\BillManagerApi.csproj",
         "projectName": "BillManagerApi",
-        "projectPath": "C:\\BillManager\\BillManagerApi\\BillManagerApi.csproj",
+        "projectPath": "C:\\Users\\amari\\Desktop\\BillManagerAPI\\billmanager-api\\BillManagerApi.csproj",
         "packagesPath": "C:\\Users\\amari\\.nuget\\packages\\",
-        "outputPath": "C:\\BillManager\\BillManagerApi\\obj\\",
+        "outputPath": "C:\\Users\\amari\\Desktop\\BillManagerAPI\\billmanager-api\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\amari\\AppData\\Roaming\\NuGet\\NuGet.Config",

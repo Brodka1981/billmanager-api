@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "uU0FVqKJeQdtD7anKB/ZHw7eRbqdKyCLFHJ0CSVzvub2xFFa3JsvgkXR27JLzOUd91LU9uhdbTPg5ukoayGWzg==",
+  "dgSpecHash": "ehrAl3KLgX2qeGY1zxEHYeSOQEjOY0NGZk88iWv+OktlBI3bTCOWPbwdBKuTKE3m2b5Z/0bliUHyYJaDcJtnyw==",
   "success": true,
-  "projectFilePath": "C:\\BillManager\\BillManagerApi\\BillManagerApi.csproj",
+  "projectFilePath": "C:\\Users\\amari\\Desktop\\BillManagerAPI\\billmanager-api\\BillManagerApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\amari\\.nuget\\packages\\humanizer.core\\2.8.26\\humanizer.core.2.8.26.nupkg.sha512",
     "C:\\Users\\amari\\.nuget\\packages\\microsoft.csharp\\4.5.0\\microsoft.csharp.4.5.0.nupkg.sha512",
