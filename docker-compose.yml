@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:80" # Porta HTTP: l'host usa la porta 5000, il container la 80
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=mysql;Database=BillManager;User=root;Password=example;
+    depends_on:
+      - mysql # L'API attende che MySQL sia pronto
+    networks:
+      - app-network
+
+  mysql:
+    image: mysql:8.0.31
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+      MYSQL_DATABASE: BillManager
+    ports:
+      - "3306:3306" # Esponi MySQL sull'host (opzionale)
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - app-network
+
+volumes:
+  db_data:
+
+networks:
+  app-network:

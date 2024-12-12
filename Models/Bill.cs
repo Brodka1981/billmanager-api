@@ -1,0 +1,29 @@
+﻿using System.Text.Json.Serialization;
+
+namespace BillManagerApi.Models
+{
+    public enum BillType
+    {
+        Luce,
+        Gas,
+        Acqua
+    }
+
+    public enum BillStatus
+    {
+        Paid,
+        Unpaid
+    }
+
+    public class Bill
+    {
+        public int Id { get; set; }
+        [JsonConverter(typeof(JsonStringEnumConverter))]
+        public BillType Type { get; set; } // Es. "Luce", "Gas"
+        public decimal Amount { get; set; }
+        public DateTime DueDate { get; set; }
+        [JsonConverter(typeof(JsonStringEnumConverter))]
+        public BillStatus Status { get; set; } = BillStatus.Unpaid;
+        public int PropertyId { get; set; } // Chiave esterna che indica a quale casa fa riferimento la bolletta
+    }
+}
