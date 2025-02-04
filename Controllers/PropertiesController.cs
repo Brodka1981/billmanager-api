@@ -16,13 +16,6 @@ namespace BillManagerApi.Controllers
             _context = context;
         }
 
-        // GET: api/Properties
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<Property>>> GetProperties()
-        {
-            return await _context.Properties.ToListAsync();
-        }
-
         // GET: api/Properties/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Property>> GetProperty(int id)
@@ -96,64 +89,5 @@ namespace BillManagerApi.Controllers
             return overdueBills;
         }
 
-        // POST: api/Properties
-        [HttpPost]
-        public async Task<ActionResult<Property>> PostProperty(Property property)
-        {
-            _context.Properties.Add(property);
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction(nameof(GetProperty), new { id = property.Id }, property);
-        }
-
-        // PUT: api/Properties/5
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutProperty(int id, Property property)
-        {
-            // Controlla che l'ID nella route corrisponda a una proprietà nel database
-            var existingProperty = await _context.Properties.FindAsync(id);
-            if (existingProperty == null)
-            {
-                return NotFound(new { message = $"Property with ID {id} not found." });
-            }
-
-            // Aggiorna i campi della proprietà esistente
-            existingProperty.Name = property.Name;
-            existingProperty.Address = property.Address;
-
-            // Salva le modifiche
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Failed to update the property due to a concurrency issue." });
-            }
-
-            // Restituisci un successo
-            return Ok(new { message = "Property updated successfully.", property = existingProperty });
-        }
-
-        // DELETE: api/Properties/5
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteProperty(int id)
-        {
-            var property = await _context.Properties.FindAsync(id);
-            if (property == null)
-            {
-                return NotFound();
-            }
-
-            _context.Properties.Remove(property);
-            await _context.SaveChangesAsync();
-
-            return NoContent();
-        }
-
-        private bool PropertyExists(int id)
-        {
-            return _context.Properties.Any(e => e.Id == id);
-        }
     }
 }

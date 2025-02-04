@@ -9,6 +9,7 @@ namespace BillManagerApi.Data
 
         public DbSet<Bill> Bills { get; set; } // Tabella delle bollette
         public DbSet<Property> Properties { get; set; } // Tabella delle proprietà
+        public DbSet<User> Users { get; set; } // Tabella degli utenti
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -27,6 +28,13 @@ namespace BillManagerApi.Data
                 .WithMany() // Una proprietà può avere più bollette
                 .HasForeignKey(b => b.PropertyId) // Chiave esterna PropertyId in Bill
                 .OnDelete(DeleteBehavior.Cascade); // Imposta il comportamento in caso di eliminazione: se una Property viene eliminata tutte le bollette collegate a quella proprietà saranno eliminate automaticamente.
+
+            // Relazione User-Property
+            modelBuilder.Entity<Property>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(p => p.UserId)
+                .OnDelete(DeleteBehavior.Cascade); // Cancella le proprietà se l'utente è eliminato
 
             base.OnModelCreating(modelBuilder);
         }

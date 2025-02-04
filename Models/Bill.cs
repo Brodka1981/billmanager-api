@@ -19,7 +19,7 @@ namespace BillManagerApi.Models
     {
         public int Id { get; set; }
         [JsonConverter(typeof(JsonStringEnumConverter))]
-        public BillType Type { get; set; } // Es. "Luce", "Gas"
+        public BillType Type { get; set; } // Es. "Luce", "Gas", "Acqua"
         public decimal Amount { get; set; }
         public DateTime DueDate { get; set; }
         [JsonConverter(typeof(JsonStringEnumConverter))]
