@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BillManagerApi.Models
 {
+    // Commento
     [Table("Users")]
     [Index(nameof(Email), IsUnique = true)] // L'attributo definisce un indice unico per l'Email
     public class User
