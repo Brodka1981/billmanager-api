@@ -6,7 +6,8 @@ namespace BillManagerApi.Models
     {
         Luce,
         Gas,
-        Acqua
+        Acqua,
+        Ciccione
     }
 
     public enum BillStatus
@@ -24,6 +25,6 @@ namespace BillManagerApi.Models
         public DateTime DueDate { get; set; }
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public BillStatus Status { get; set; } = BillStatus.Unpaid;
-        public int PropertyId { get; set; } // Chiave esterna che indica a quale casa fa riferimento la bolletta
+        public int PropertyId { get; set; } // Chiave esterna che indica a quale casa o proprietá fa riferimento la bolletta
     }
 }
