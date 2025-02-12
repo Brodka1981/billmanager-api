@@ -22,7 +22,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngularApp", builder =>
     {
-        builder.WithOrigins("http://34.78.73.183", "http://localhost:4200") // Origine dell'app Angular
+        builder.WithOrigins("http://35.205.73.160", "http://localhost:4200") // Origine dell'app Angular
                .AllowAnyHeader()                     // Consente tutti gli header
                .AllowAnyMethod();                    // Consente tutti i metodi (GET, POST, ecc.)
     });
