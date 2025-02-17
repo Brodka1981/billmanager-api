@@ -19,7 +19,7 @@ namespace BillManagerApi.Controllers
         // Chiave segreta per validare il token JWT
         private const string JwtSecret = "UnaChiaveSegretaMoltoLunga123!";
         private const string AdminKey = "MiaChiaveSuperSegreta"; // Chiave amministrativa
-        private const int TokenExpiryMinutes = 30; // Durata del token
+        private const int TokenExpiryMinutes = 120; // Durata del token
         public AdminController(BillContext context)
         {
             _context = context;
@@ -164,11 +164,26 @@ namespace BillManagerApi.Controllers
                 return Unauthorized(new { message = "Token non valido o scaduto." });
             }
 
+            // Ottieni l'ID dell'utente autenticato dai claim del token JWT
+            var userIdClaim = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null)
+            {
+                return Unauthorized(new { message = "Impossibile determinare l'ID utente." });
+            }
+
+            int loggedInUserId = int.Parse(userIdClaim.Value);
+
             var property = await _context.Properties.FindAsync(id);
 
             if (property == null)
             {
                 return NotFound();
+            }
+
+            // Verifica se l'utente autenticato è il proprietario della proprietà
+            if (property.UserId != loggedInUserId)
+            {
+                return Forbid(); // L'utente non ha il permesso di accedere a questa proprietà
             }
 
             return property;

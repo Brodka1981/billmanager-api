@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using BillManagerApi.Data;
 using BillManagerApi.Models;
+using System.Security.Claims;
 
 namespace BillManagerApi.Controllers
 {
@@ -14,20 +15,6 @@ namespace BillManagerApi.Controllers
         public PropertiesController(BillContext context)
         {
             _context = context;
-        }
-
-        // GET: api/Properties/5
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Property>> GetProperty(int id)
-        {
-            var property = await _context.Properties.FindAsync(id);
-
-            if (property == null)
-            {
-                return NotFound();
-            }
-
-            return property;
         }
 
         // Ottieni tutte le bollette per la casa 5 -> GET: api/Properties/5/Bills
