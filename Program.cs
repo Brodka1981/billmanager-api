@@ -16,17 +16,18 @@ builder.Services.AddDbContext<BillContext>(options =>
         new MySqlServerVersion(new Version(8, 0, 31)) // Sostituisci con la versione di MySQL che usi
     )
 );
-
+/*
 // Configura CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngularApp", builder =>
     {
-        builder.WithOrigins("http://35.205.73.160", "http://localhost:4200", "http://api-service.default.svc.cluster.local") // Origine dell'app Angular (indirizzo del Frontend di produzione e locale e Ingress)
+        builder.WithOrigins("http://35.205.73.160", "http://localhost:4200", "http://34.34.173.70") // Origine dell'app Angular (indirizzo del Frontend di produzione e locale e Ingress)
                .AllowAnyHeader()                     // Consente tutti gli header
                .AllowAnyMethod();                    // Consente tutti i metodi (GET, POST, ecc.)
     });
 });
+*/
 
 // Configura l'autenticazione JWT
 var jwtSecretKey = "UnaChiaveSegretaMoltoLunga123!"; // Deve essere la stessa chiave usata nel controller
@@ -95,7 +96,7 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 // Middleware per CORS
-app.UseCors("AllowAngularApp");
+//app.UseCors("AllowAngularApp");
 
 //app.UseHttpsRedirection();
 
