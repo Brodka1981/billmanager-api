@@ -22,10 +22,9 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngularApp", builder =>
     {
-        builder.WithOrigins("http://35.205.73.160", "http://localhost:4200", "http://webapp-service.default.svc.cluster.local") // Origine dell'app Angular (indirizzo del Frontend di produzione e locale e kubernetes)
+        builder.WithOrigins("http://35.205.73.160", "http://localhost:4200", "http://api-service.default.svc.cluster.local") // Origine dell'app Angular (indirizzo del Frontend di produzione e locale e Ingress)
                .AllowAnyHeader()                     // Consente tutti gli header
-               .AllowAnyMethod()                    // Consente tutti i metodi (GET, POST, ecc.)
-               .AllowCredentials();
+               .AllowAnyMethod();                    // Consente tutti i metodi (GET, POST, ecc.)
     });
 });
 
