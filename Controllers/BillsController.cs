@@ -31,30 +31,6 @@ namespace BillManagerApi.Controllers
             return await _context.Bills.ToListAsync();
         }
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Bill>> GetBill(int id)
-        {
-            var bill = await _context.Bills.FindAsync(id);
-            if (bill == null) return NotFound();
-            return bill;
-        }
-
-        [HttpPost]
-        public async Task<ActionResult<Bill>> PostBill(Bill bill)
-        {
-            try
-            {
-                _context.Bills.Add(bill);
-                await _context.SaveChangesAsync();
-                return CreatedAtAction(nameof(GetBill), new { id = bill.Id }, bill);
-            }
-            catch (DbUpdateException ex)
-            {
-                // Gestione dell'errore nel caso di violazione della FK
-                return BadRequest("Error while saving the bill: " + ex.Message + " " + ex.InnerException);
-            }
-        }
-
         [HttpPut("{id}")]
         public async Task<IActionResult> PutBill(int id, BillUpdateDto billUpdateDto)
         {

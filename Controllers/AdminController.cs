@@ -230,6 +230,83 @@ namespace BillManagerApi.Controllers
             return NoContent();
         }
 
+        [HttpGet("getBillById/{id}")]
+        public async Task<ActionResult<Bill>> GetBill(int id)
+        {
+            if (!HttpContext.User.Identity.IsAuthenticated)
+            {
+                return Unauthorized(new { message = "Token non valido o scaduto." });
+            }
+
+            // Ottieni l'ID dell'utente autenticato dai claim del token JWT
+            var userIdClaim = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null)
+            {
+                return Unauthorized(new { message = "Impossibile determinare l'ID utente." });
+            }
+
+            int loggedInUserId = int.Parse(userIdClaim.Value);
+
+            var bill = await _context.Bills.FindAsync(id);
+            if (bill == null) return NotFound();
+
+            var property = await _context.Properties.FindAsync(bill.PropertyId);
+            if (property == null)
+            {
+                return NotFound();
+            }
+
+            // Verifica se l'utente autenticato è il proprietario della proprietà
+            if (property.UserId != loggedInUserId)
+            {
+                return Forbid(); // L'utente non ha il permesso di accedere a questa proprietà
+            }
+
+            return bill;
+        }
+
+        [HttpPost("addBill")]
+        public async Task<ActionResult<Bill>> PostBill(Bill bill)
+        {
+            if (!HttpContext.User.Identity.IsAuthenticated)
+            {
+                return Unauthorized(new { message = "Token non valido o scaduto." });
+            }
+
+            // Ottieni l'ID dell'utente autenticato dai claim del token JWT
+            var userIdClaim = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null)
+            {
+                return Unauthorized(new { message = "Impossibile determinare l'ID utente." });
+            }
+
+            int loggedInUserId = int.Parse(userIdClaim.Value);
+
+            var property = await _context.Properties.FindAsync(bill.PropertyId);
+            if (property == null)
+            {
+                return NotFound();
+            }
+
+            // Verifica se l'utente autenticato è il proprietario della proprietà
+            if (property.UserId != loggedInUserId)
+            {
+                return Forbid(); // L'utente non ha il permesso di accedere a questa proprietà
+            }
+
+            try
+            {
+                _context.Bills.Add(bill);
+                await _context.SaveChangesAsync();
+                return CreatedAtAction(nameof(GetBill), new { id = bill.Id }, bill);
+            }
+            catch (DbUpdateException ex)
+            {
+                // Gestione dell'errore nel caso di violazione della FK
+                return BadRequest("Error while saving the bill: " + ex.Message + " " + ex.InnerException);
+            }
+        }
+
         [HttpPost("registerUser")]
         public async Task<ActionResult<User>> RegisterUser([FromBody] User user)
         {
