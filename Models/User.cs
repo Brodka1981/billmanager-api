@@ -21,5 +21,6 @@ namespace BillManagerApi.Models
         public string Email { get; set; } // Email unica
         [Required]
         public string PasswordHash { get; set; } // Hash della password
+        public bool ReceiveNotificationsExpiredBills { get; set; } = false; // Di default non riceve email
     }
 }

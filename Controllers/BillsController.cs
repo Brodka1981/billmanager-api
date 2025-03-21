@@ -96,5 +96,32 @@ namespace BillManagerApi.Controllers
             await _context.SaveChangesAsync();
             return NoContent();
         }
+
+        [HttpGet("OverdueBills/Users")]
+        public async Task<ActionResult<IEnumerable<UserBillsDto>>> GetUsersWithOverdueBills()
+        {
+            var usersWithBills = await (from u in _context.Users
+                                        join p in _context.Properties on u.Id equals p.UserId
+                                        join b in _context.Bills on p.Id equals b.PropertyId
+                                        where u.ReceiveNotificationsExpiredBills
+                                              && b.Status == BillStatus.Unpaid
+                                              && b.DueDate < DateTime.UtcNow
+                                        group new { u, b, p } by new { u.Email, u.FirstName } into g 
+                                        select new UserBillsDto
+                                        {
+                                            Email = g.Key.Email,
+                                            FirstName = g.Key.FirstName,
+                                            Bills = g.Select(x => new BillDetailsDto
+                                            {
+                                                BillId = x.b.Id,
+                                                Type = x.b.Type.ToString(),
+                                                Amount = x.b.Amount,
+                                                DueDate = x.b.DueDate,
+                                                PropertyName = x.p.Name
+                                            }).ToList()
+                                        }).ToListAsync();
+
+            return Ok(usersWithBills);
+        }
     }
 }

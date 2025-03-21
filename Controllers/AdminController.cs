@@ -1,4 +1,5 @@
 ﻿using BillManagerApi.Data;
+using BillManagerApi.DTO;
 using BillManagerApi.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -342,6 +343,71 @@ namespace BillManagerApi.Controllers
             }
 
             return Ok(user);
+        }
+
+        [HttpGet("getAuthenticatedUser")]
+        public async Task<ActionResult<User>> GetAuthenticatedUser()
+        {
+            if (!HttpContext.User.Identity.IsAuthenticated)
+            {
+                return Unauthorized(new { message = "Token non valido o scaduto." });
+            }
+
+            // Ottieni l'ID dell'utente autenticato dai claim del token JWT
+            var userIdClaim = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null)
+            {
+                return Unauthorized(new { message = "Impossibile determinare l'ID utente." });
+            }
+
+            int loggedInUserId = int.Parse(userIdClaim.Value);
+
+            var user = await _context.Users.FindAsync(loggedInUserId);
+
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            return user;
+        }
+
+        [HttpPut("updateReceiveNotifications")]
+        public async Task<IActionResult> UpdateReceiveNotifications([FromBody] UpdateNotificationsDto request)
+        {
+            if (!HttpContext.User.Identity.IsAuthenticated)
+            {
+                return Unauthorized(new { message = "Token non valido o scaduto." });
+            }
+
+            // Ottieni l'ID dell'utente autenticato dai claim del token JWT
+            var userIdClaim = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null)
+            {
+                return Unauthorized(new { message = "Impossibile determinare l'ID utente." });
+            }
+
+            int loggedInUserId = int.Parse(userIdClaim.Value);
+
+            // Trova l'utente nel database
+            var user = await _context.Users.FindAsync(loggedInUserId);
+            if (user == null)
+            {
+                return NotFound(new { message = "Utente non trovato." });
+            }
+
+            // Aggiorna la preferenza di notifica
+            user.ReceiveNotificationsExpiredBills = request.ReceiveNotificationsExpiredBills;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+                return Ok(new { message = "Preferenza notifiche aggiornata con successo!" });
+            }
+            catch (DbUpdateException ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Errore durante l'aggiornamento delle preferenze", error = ex.Message });
+            }
         }
     }
 }
