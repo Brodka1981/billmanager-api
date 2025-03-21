@@ -22,7 +22,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngularApp", builder =>
     {
-        builder.WithOrigins("http://34.78.226.232:30081", "http://localhost:4200") // Origine dell'app Angular (indirizzo del Frontend di produzione e locale)
+        builder.WithOrigins("http://gestionebollette.duckdns.org:30081", "http://localhost:4200") // Origine dell'app Angular (indirizzo del Frontend di produzione e locale)
                .AllowAnyHeader()                     // Consente tutti gli header
                .AllowAnyMethod();                    // Consente tutti i metodi (GET, POST, ecc.)
     });
