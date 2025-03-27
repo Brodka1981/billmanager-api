@@ -409,5 +409,57 @@ namespace BillManagerApi.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Errore durante l'aggiornamento delle preferenze", error = ex.Message });
             }
         }
+
+        [HttpPut("updateUser")]
+        public async Task<IActionResult> updateUser([FromBody] UserUpdateDto request)
+        {
+            if (!HttpContext.User.Identity.IsAuthenticated)
+            {
+                return Unauthorized(new { message = "Token non valido o scaduto." });
+            }
+
+            // Ottieni l'ID dell'utente autenticato dai claim del token JWT
+            var userIdClaim = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier);
+            if (userIdClaim == null)
+            {
+                return Unauthorized(new { message = "Impossibile determinare l'ID utente." });
+            }
+
+            int loggedInUserId = int.Parse(userIdClaim.Value);
+
+            // Trova l'utente nel database
+            var user = await _context.Users.FindAsync(loggedInUserId);
+            if (user == null)
+            {
+                return NotFound(new { message = "Utente non trovato." });
+            }
+
+            if (!string.IsNullOrWhiteSpace(request.FirstName))
+            {
+                user.FirstName = request.FirstName;
+            }
+            if (!string.IsNullOrWhiteSpace(request.LastName))
+            {
+                user.LastName = request.LastName;
+            }
+            if (!string.IsNullOrWhiteSpace(request.Email))
+            {
+                user.Email = request.Email;
+            }
+            if (!string.IsNullOrWhiteSpace(request.PasswordHash))
+            {
+                user.PasswordHash = request.PasswordHash;
+            }
+
+            try
+            {
+                await _context.SaveChangesAsync();
+                return Ok(new { message = "Preferenza notifiche aggiornata con successo!" });
+            }
+            catch (DbUpdateException ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Errore durante l'aggiornamento delle preferenze", error = ex.Message });
+            }
+        }
     }
 }
