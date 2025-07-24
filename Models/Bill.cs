@@ -6,7 +6,9 @@ namespace BillManagerApi.Models
     {
         Luce,
         Gas,
-        Acqua
+        Acqua,
+        Tari,
+        Bonifica
     }
 
     public enum BillStatus
