@@ -8,7 +8,8 @@ namespace BillManagerApi.Models
         Gas,
         Acqua,
         Tari,
-        Bonifica
+        Bonifica,
+        SpeseCondominiali
     }
 
     public enum BillStatus
